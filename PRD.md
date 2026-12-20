@@ -9,6 +9,7 @@ mediateka-api is a REST API for a personal list of books, movies, series and gam
 - Accounts: register, log in, log out, and get the current user. Login uses a session cookie.
 - Media items: create, read, update and delete your own items.
 - List: newest first, filter by status, paginate.
+- API documentation: an OpenAPI spec and a Swagger UI page to read it and try requests.
 
 ## Data
 
@@ -45,6 +46,16 @@ Rules marked "confirmed" were confirmed by the product owner. The other rules de
 15. A session lasts 7 days.
 16. A user can see and change only their own items. Another user's item looks the same as a missing item (404).
 17. Login gives the same error for an unknown email and for a wrong password.
+
+### API documentation
+
+The details and acceptance criteria are in `specs/api-docs.md`.
+
+18. Confirmed: `GET /docs` serves the Swagger UI page and `GET /docs/openapi.yaml` serves the spec. `GET /docs/` serves the same page as `GET /docs`. Any other path under `/docs` returns the usual 404 JSON `Route not found`; there is no HTML 404 page. Both work without a session, in every environment, including production. The page works without internet access.
+19. Confirmed: the page can send real requests to the same server. A user signs in by calling the login or register endpoint on the page; the browser keeps the session cookie. Requests from the page change real data.
+20. Confirmed: the spec documents every endpoint under `/auth` and `/media`, but not `/docs` or `/docs/openapi.yaml`, with every response the code returns, including 500 `Internal server error`, every field limit, an example for each request body and success response, and the business rules a client cannot see from the schema. It is in English, and its version equals the `package.json` version.
+21. Confirmed: a change to an endpoint, its fields, limits or responses updates the spec in the same change. Tests fail when the routes of the app and the routes of the spec differ, or when the spec is not valid OpenAPI. Fields, limits and response texts are checked in review, not by tests.
+22. Confirmed: the documentation does not change the behavior of any existing endpoint and does not document the generic 404 `Route not found`.
 
 ## Open questions
 

@@ -6,6 +6,7 @@ REST API for a personal media list. Node 24 runs the TypeScript sources directly
 
 - `PRD.md`: read it before you change behavior, add an endpoint, or touch a business rule (completion, rating, duplicates, auth, user isolation).
 - `ROADMAP.md`: read it when you choose the next task to work on.
+- `specs/`: one spec per feature; read the feature's spec before you build or change that feature.
 
 ## Reuse before you write
 
