@@ -5,6 +5,7 @@ REST API for a personal media list. Node 24 runs the TypeScript sources directly
 ## Docs
 
 - `PRD.md`: read it before you change behavior, add an endpoint, or touch a business rule (completion, rating, duplicates, auth, user isolation).
+- `ROADMAP.md`: read it when you choose the next task to work on.
 
 ## Reuse before you write
 
