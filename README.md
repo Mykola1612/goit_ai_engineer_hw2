@@ -43,6 +43,17 @@ Stack: Node.js 24, Express 5, Prisma 7 with SQLite, Zod 4.
 
 The demo user has 44 media items.
 
+## API documentation
+
+With the server running, open `http://localhost:3000/docs` in a browser. The page lists every endpoint with its fields, limits, responses and examples. The spec itself is in `docs/openapi.yaml`.
+
+To send requests from the page:
+
+1. Open `POST /auth/login`, click "Try it out", enter the demo user's email and password, and click "Execute".
+2. The browser keeps the session cookie. Now "Try it out" works for the other endpoints too.
+
+Requests from the page change the real data in `dev.db`.
+
 ## Try it with curl
 
 The API uses a session cookie. Log in and save the cookie to `cookies.txt`:

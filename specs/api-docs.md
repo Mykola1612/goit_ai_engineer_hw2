@@ -14,7 +14,7 @@ Done when:
 
 - `GET /docs` serves the Swagger UI page, rendering `docs/openapi.yaml`.
 - `GET /docs/` (with a trailing slash) serves the same page as `GET /docs`.
-- Any other path under `/docs`, such as `/docs/unknown`, returns the same 404 JSON `{ "message": "Route not found" }` as any unknown route; there is no HTML 404 page.
+- Any other path under `/docs`, except the files the page needs (such as `/docs/swagger-ui.css`), returns the same 404 JSON `{ "message": "Route not found" }` as any unknown route; there is no HTML 404 page.
 - `GET /docs/openapi.yaml` serves the spec file itself.
 - Both work without a session, in every `NODE_ENV`, including `production`.
 - The page works without internet access: the server itself serves every file the page needs.
@@ -72,7 +72,7 @@ Done when every endpoint in the app (`/auth/register`, `/auth/login`, `/auth/log
 Done when:
 
 - `CLAUDE.md` states that a change to an endpoint, its fields, limits or responses updates `docs/openapi.yaml` in the same change.
-- `npm test` fails when the app has a route (method and path) that the spec lacks. `/docs` and `/docs/openapi.yaml` are not counted.
+- `npm test` fails when the app has a route (method and path) that the spec lacks. Paths under `/docs` are not counted.
 - `npm test` fails when the spec has a route (method and path) that the app lacks.
 - `npm test` fails when `docs/openapi.yaml` is not a valid OpenAPI document.
 

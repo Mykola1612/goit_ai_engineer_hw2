@@ -43,4 +43,5 @@ npm run format:check
 - `generated/prisma/` is generated and gitignored. It is not source to edit.
 - Body schemas are `z.strictObject`: an unknown key returns 400. Add new fields to the schema.
 - `npm run db:reset` wipes `dev.db` and reseeds it. The seed (`prisma/seed.ts`) has 44 items for `demo@example.com`, including duplicate titles ("The Witcher", "Dune"), which are allowed.
+- An endpoint change (path, method, fields, limits, responses) updates `docs/openapi.yaml` in the same change. `npm test` catches only route and validity drift; the rest is on you.
 - A status change away from `completed` silently clears `rating` and `completedAt`. This is intended (see `PRD.md`).
