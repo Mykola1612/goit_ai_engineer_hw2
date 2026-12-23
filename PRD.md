@@ -8,7 +8,7 @@ mediateka-api is a REST API for a personal list of books, movies, series and gam
 
 - Accounts: register, log in, log out, and get the current user. Login uses a session cookie.
 - Media items: create, read, update and delete your own items.
-- List: newest first, filter by status, paginate.
+- List: newest first, filter by status, sort by rating, paginate.
 - API documentation: an OpenAPI spec and a Swagger UI page to read it and try requests.
 
 ## Data
@@ -37,7 +37,7 @@ Rules marked "confirmed" were confirmed by the product owner. The other rules de
 9. Confirmed: one user may have several items with the same title, of the same type or of different types.
 10. The title is trimmed and must be 1 to 100 characters long.
 11. An update must change at least one field. Unknown fields return 400.
-12. The list is sorted by creation date, newest first. A page holds 1 to 100 items, with 20 as the default.
+12. The list is sorted by creation date, newest first. A page holds 1 to 100 items, with 20 as the default. Confirmed: on request (`sortBy=rating`), the list is sorted by rating instead, highest first by default or lowest first (`order=asc`). Items without a rating come last in both directions. Equal ratings, and items without a rating, keep the date order, newest first. Sorting works with the status filter and pagination and does not change the totals. An invalid `sortBy` or `order` value, or `order` without `sortBy`, returns 400.
 
 ### Accounts and access
 

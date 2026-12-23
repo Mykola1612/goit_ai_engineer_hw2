@@ -148,8 +148,17 @@ paths:
       tags: [media]
       summary: List your media items
       description: |
-        Returns one page of your items, sorted by creation date, newest
-        first. Filter by status with `status`.
+        Returns one page of your items. Filter by status with `status`.
+
+        - By default, items are sorted by creation date, newest first.
+        - With `sortBy=rating`, items with a rating come first, in the
+          direction of `order` (default `desc`: highest rating first).
+          Items without a rating (every `planned` and `in_progress` item,
+          and a `completed` item without a rating) come last in both
+          directions.
+        - Items with the same rating, and items without a rating, are
+          sorted by creation date, newest first, in both directions.
+        - Sorting does not change `totalItems` or `totalPages`.
       operationId: listMedia
       security:
         - sessionCookie: []
@@ -177,6 +186,25 @@ paths:
             minimum: 1
             maximum: 100
             default: 20
+        - name: sortBy
+          in: query
+          required: false
+          description: |
+            Sort by this field instead of the creation date. The value is
+            case-sensitive.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          required: false
+          description: |
+            Sort direction: `desc` puts the highest rating first, `asc` the
+            lowest. Defaults to `desc`. Requires `sortBy`; without it,
+            returns 400. The value is case-sensitive.
+          schema:
+            type: string
+            enum: [asc, desc]
       responses:
         "200":
           description: One page of items.
@@ -199,7 +227,43 @@ paths:
                 totalItems: 44
                 totalPages: 3
         "400":
-          $ref: "#/components/responses/BadRequest"
+          description: |
+            A query parameter is out of its limits or has an unknown value,
+            or `order` was sent without `sortBy`. An invalid value never
+            falls back to the default order.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationError"
+              examples:
+                page:
+                  summary: A page number out of its limits
+                  value:
+                    message: "page: Too small: expected number to be >=1"
+                    errors:
+                      page:
+                        - "Too small: expected number to be >=1"
+                sortBy:
+                  summary: An unknown sort field
+                  value:
+                    message: 'sortBy: Invalid input: expected "rating"'
+                    errors:
+                      sortBy:
+                        - 'Invalid input: expected "rating"'
+                order:
+                  summary: An unknown direction
+                  value:
+                    message: 'order: Invalid option: expected one of "asc"|"desc"'
+                    errors:
+                      order:
+                        - 'Invalid option: expected one of "asc"|"desc"'
+                orderWithoutSortBy:
+                  summary: A direction without sortBy
+                  value:
+                    message: "order: order requires sortBy"
+                    errors:
+                      order:
+                        - order requires sortBy
         "401":
           $ref: "#/components/responses/Unauthorized"
         "500":

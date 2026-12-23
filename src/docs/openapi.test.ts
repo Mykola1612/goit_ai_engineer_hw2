@@ -3,6 +3,7 @@ import SwaggerParser from "@apidevtools/swagger-parser";
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { app } from "../app.ts";
+import { listMediaQuerySchema } from "../media/media.schema.ts";
 
 const SPEC_PATH = "docs/openapi.yaml";
 
@@ -87,6 +88,33 @@ describe("docs/openapi.yaml", () => {
       missingInSpec: routes.filter((route) => !documented.includes(route)),
       missingInApp: documented.filter((route) => !routes.includes(route)),
     }).toEqual({ missingInSpec: [], missingInApp: [] });
+  });
+
+  // Swagger UI and generated clients send the declared defaults.
+  it("declares GET /media query defaults that the API accepts", async () => {
+    const spec = (await SwaggerParser.dereference(SPEC_PATH)) as unknown as {
+      paths: {
+        "/media": {
+          get: {
+            parameters: {
+              name: string;
+              in: string;
+              schema: { default?: unknown };
+            }[];
+          };
+        };
+      };
+    };
+    const defaults = Object.fromEntries(
+      spec.paths["/media"].get.parameters
+        .filter(
+          (param) => param.in === "query" && param.schema.default !== undefined,
+        )
+        .map((param) => [param.name, String(param.schema.default)]),
+    );
+
+    expect(defaults).toHaveProperty("page");
+    expect(listMediaQuerySchema.safeParse(defaults).error).toBeUndefined();
   });
 });
 
