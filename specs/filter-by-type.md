@@ -57,9 +57,15 @@ Done when:
 - Sorting by type.
 - Search by title.
 
+## Decisions
+
+The product owner answered the open questions:
+
+1. The query parameter is `type`, the same as the item field.
+2. A request that repeats the same type, such as `book` twice, returns 400, like several different types.
+3. The response format does not change: it does not show which type filter was applied.
+4. The new rule extends `PRD.md` rule 12; the wording is there.
+
 ## Open questions
 
-1. What is the name of the query parameter? Proposed: `type`, the same as the item field. The product owner has not confirmed it.
-2. What happens when a request repeats the same type, such as `book` twice: 400, like several different types, or the same result as `book` once?
-3. Does the response show which type filter was applied, or does its format stay as it is now?
-4. What is the exact wording of the new `PRD.md` rule, and does it extend rule 12 or become a separate rule?
+None.

@@ -148,7 +148,9 @@ paths:
       tags: [media]
       summary: List your media items
       description: |
-        Returns one page of your items. Filter by status with `status`.
+        Returns one page of your items. Filter by type with `type` and by
+        status with `status`; with both, an item must match both.
+        `totalItems` and `totalPages` count only the matching items.
 
         - By default, items are sorted by creation date, newest first.
         - With `sortBy=rating`, items with a rating come first, in the
@@ -163,6 +165,15 @@ paths:
       security:
         - sessionCookie: []
       parameters:
+        - name: type
+          in: query
+          required: false
+          description: |
+            Return only items of this type. Send one value: a repeated
+            parameter or an empty value returns 400. The value is
+            case-sensitive.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: status
           in: query
           required: false
@@ -243,6 +254,13 @@ paths:
                     errors:
                       page:
                         - "Too small: expected number to be >=1"
+                type:
+                  summary: An unknown, empty or repeated type
+                  value:
+                    message: 'type: Invalid option: expected one of "book"|"movie"|"series"|"game"'
+                    errors:
+                      type:
+                        - 'Invalid option: expected one of "book"|"movie"|"series"|"game"'
                 sortBy:
                   summary: An unknown sort field
                   value:
