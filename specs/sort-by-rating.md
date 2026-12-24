@@ -69,10 +69,16 @@ Done when:
 - Filtering by type. It is a separate roadmap item.
 - Changes to the rating rules in `PRD.md` rules 2, 3, 6 and 8.
 
+## Decisions
+
+The product owner answered the open questions:
+
+1. The query parameters are `sortBy`, with the only value `rating`, and `order`, with the values `asc` (lowest rating first) and `desc` (highest rating first, the default).
+2. `order` without `sortBy` returns 400 with the error on the `order` field.
+3. The values are case-sensitive: `sortBy=Rating` and `order=DESC` return 400.
+4. The response format does not change: it does not show which sort order was applied.
+5. The new rule extends `PRD.md` rule 12; the wording is there.
+
 ## Open questions
 
-1. What are the names and the allowed values of the query parameters for the sort field and the direction? The product owner confirmed the behavior, not the names.
-2. What happens when the client sends a direction but does not ask to sort by rating: 400, or the direction is ignored and the list stays newest first?
-3. Are the values case-sensitive? For example, does `Rating` work the same as `rating`, or does it return 400?
-4. Does the response show which sort order was applied, or does the response body stay exactly as it is now?
-5. What is the exact wording of the new `PRD.md` rule, and does it replace rule 12 or stand next to it as a new rule?
+None.

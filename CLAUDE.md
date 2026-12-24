@@ -5,8 +5,9 @@ REST API for a personal media list. Node 24 runs the TypeScript sources directly
 ## Docs
 
 - `PRD.md`: read it before you change behavior, add an endpoint, or touch a business rule (completion, rating, duplicates, auth, user isolation).
-- `ROADMAP.md`: read it when you choose the next task to work on.
-- `specs/`: one spec per feature; read the feature's spec before you build or change that feature.
+- `ROADMAP.md`: read it when you choose the next task to work on. Set a feature's status to `done` in the same commit as its implementation, never in a separate commit.
+- `specs/`: one spec per feature; read the feature's spec before you build or change that feature. Before you commit the implementation, record the confirmed answers under "Decisions" and leave "Open questions" empty.
+- `docs/openapi.yaml`: the API contract (paths, parameters, fields, limits, responses), served at `/docs`. Read it before you add, change or call an endpoint. Update it in the same change when an endpoint's path, method, parameters, fields, limits or responses change; an internal refactor needs no update.
 
 ## Reuse before you write
 
